@@ -108,55 +108,38 @@ function drawSky(t){
 
 function drawMenaraSiger(){
   const mx=W/2,s=Math.min(W,H)/700+.45;
-  const baseY=groundY,bodyH=H*.30,bodyW=64*s;
-  const topY=baseY-bodyH;
-
-  // cahaya emas di belakang mahkota
+  const baseY=groundY,bodyH=H*.30,bodyW=64*s,topY=baseY-bodyH;
   const glow=ctx.createRadialGradient(mx,topY-34*s,2,mx,topY-34*s,110*s);
   glow.addColorStop(0,'rgba(251,191,36,.5)');glow.addColorStop(1,'rgba(251,191,36,0)');
   ctx.fillStyle=glow;ctx.beginPath();ctx.arc(mx,topY-34*s,110*s,0,6.29);ctx.fill();
 
-  // badan menara, menyempit ke atas
-  const body=ctx.createLinearGradient(mx-bodyW/2,0,mx+bodyW/2,0);
-  body.addColorStop(0,'#cbb astonishing'); // diganti di bawah
   const bg=ctx.createLinearGradient(mx-bodyW/2,0,mx+bodyW/2,0);
   bg.addColorStop(0,'#b8a888');bg.addColorStop(.5,'#efe6d0');bg.addColorStop(1,'#a08c66');
-  ctx.fillStyle=bg;
-  ctx.beginPath();
-  ctx.moveTo(mx-bodyW/2,baseY);
-  ctx.lineTo(mx-bodyW*.30,topY);
-  ctx.lineTo(mx+bodyW*.30,topY);
-  ctx.lineTo(mx+bodyW/2,baseY);
+  ctx.fillStyle=bg;ctx.beginPath();
+  ctx.moveTo(mx-bodyW/2,baseY);ctx.lineTo(mx-bodyW*.30,topY);
+  ctx.lineTo(mx+bodyW*.30,topY);ctx.lineTo(mx+bodyW/2,baseY);
   ctx.closePath();ctx.fill();
 
-  // garis tingkat di badan
   ctx.strokeStyle='rgba(120,90,40,.45)';ctx.lineWidth=2;
   for(let i=1;i<=4;i++){
     const y=baseY-bodyH*i/5,w2=bodyW*(1-i*.09);
     ctx.beginPath();ctx.moveTo(mx-w2/2,y);ctx.lineTo(mx+w2/2,y);ctx.stroke();
   }
-  // jendela kecil nyala
   ctx.fillStyle='#fde68a';
   for(let i=0;i<4;i++)ctx.fillRect(mx-3,baseY-bodyH*(.22+i*.19),6,9*s);
 
-  // alas lebar
   ctx.fillStyle='#8a764f';ctx.fillRect(mx-52*s,baseY-14*s,104*s,14*s);
   ctx.fillStyle='#6d5c3d';ctx.fillRect(mx-62*s,baseY-6*s,124*s,6*s);
 
-  // ===== MAHKOTA SIGER =====
-  const crownW=118*s,crownBase=topY+6*s;
+  const crownW=118*s,crownBase=topY+6*s,spikeH=92*s;
   const gold=ctx.createLinearGradient(mx-crownW/2,0,mx+crownW/2,0);
   gold.addColorStop(0,'#d97706');gold.addColorStop(.5,'#fcd34d');gold.addColorStop(1,'#b45309');
-  ctx.fillStyle=gold;
-  ctx.beginPath();
+  ctx.fillStyle=gold;ctx.beginPath();
   ctx.moveTo(mx-crownW/2,crownBase);
-  // 9 ujung lancip, tengah paling tinggi
   const spikes=[.34,.52,.68,.84,1,.84,.68,.52,.34];
-  const spikeH=92*s;
   spikes.forEach((h,i)=>{
     const x=mx-crownW/2+crownW*(i/(spikes.length-1));
-    const valleyY=crownBase-14*s;
-    if(i>0)ctx.quadraticCurveTo(x-crownW/16,valleyY,x-7*s,crownBase-20*s);
+    if(i>0)ctx.quadraticCurveTo(x-crownW/16,crownBase-14*s,x-7*s,crownBase-20*s);
     ctx.lineTo(x,crownBase-spikeH*h);
     ctx.lineTo(x+7*s,crownBase-20*s);
   });
@@ -164,14 +147,12 @@ function drawMenaraSiger(){
   ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(146,64,14,.7)';ctx.lineWidth=1.5;ctx.stroke();
 
-  // pita bawah mahkota
   ctx.fillStyle='#b45309';ctx.fillRect(mx-crownW/2,crownBase-4*s,crownW,9*s);
   ctx.fillStyle='#fcd34d';
   for(let i=0;i<9;i++){
     const x=mx-crownW/2+crownW*(i/8);
     ctx.beginPath();ctx.arc(x,crownBase+1*s,2.6*s,0,6.29);ctx.fill();
   }
-  // ujung tengah dikasih bola kecil
   ctx.fillStyle='#fff7ed';ctx.beginPath();
   ctx.arc(mx,crownBase-spikeH-3*s,3.5*s,0,6.29);ctx.fill();
 }
